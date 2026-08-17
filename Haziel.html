@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f1e8">
+
+<!-- =========================
+     EDITABLE SOCIAL PREVIEW
+========================= -->
+<meta property="og:title" content="Haziel Abraham — Holy Baptism">
+<meta property="og:description" content="With the Grace of God, we joyfully invite you to celebrate the Holy Baptism of Haziel Abraham.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="images/baby.jpg">
+
+<title>Haziel Abraham | Holy Baptism</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   EDITABLE COLORS
+===================================================== */
+:root{
+    --ivory:#faf7f1;
+    --cream:#f4eee3;
+    --beige:#e8dccb;
+    --gold:#c8a45d;
+    --gold-light:#e6cd91;
+    --gold-dark:#94733b;
+    --white:#ffffff;
+    --text:#4a4035;
+    --muted:#8b7d6b;
+
+    --heading-font:'Cormorant Garamond',serif;
+    --body-font:'Montserrat',sans-serif;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--ivory);
+    color:var(--text);
+    font-family:var(--body-font);
+    overflow-x:hidden;
+}
+
+button{
+    font-family:inherit;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* =====================================================
+   LOADING SCREEN
+===================================================== */
+#loader{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:var(--ivory);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:opacity 1s ease, visibility 1s ease;
+}
+
+#loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-cross{
+    font-size:42px;
+    color:var(--gold);
+    animation:glow 2s infinite alternate;
+}
+
+.loader-text{
+    margin-top:15px;
+    font-family:var(--heading-font);
+    letter-spacing:4px;
+    font-size:14px;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 5px rgba(200,164,93,.3); }
+    to{ text-shadow:0 0 30px rgba(200,164,93,.9); }
+}
+
+/* =====================================================
+   COVER
+===================================================== */
+.cover{
+    position:fixed;
+    inset:0;
+    z-index:9000;
+    background:
+        radial-gradient(circle at center,rgba(255,255,255,.9),rgba(244,238,227,.97)),
+        url("images/cover.jpg") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    transition:transform 1.5s cubic-bezier(.77,0,.18,1);
+    overflow:hidden;
+}
+
+.cover.open{
+    transform:translateY(-100%);
+}
+
+.cover-content{
+    position:relative;
+    z-index:2;
+    padding:30px;
+}
+
+.cover-cross{
+    width:70px;
+    height:95px;
+    margin:0 auto 25px;
+    position:relative;
+}
+
+.cover-cross:before{
+    content:"";
+    position:absolute;
+    width:8px;
+    height:95px;
+    background:linear-gradient(var(--gold-light),var(--gold-dark));
+    left:31px;
+    border-radius:10px;
+}
+
+.cover-cross:after{
+    content:"";
+    position:absolute;
+    width:65px;
+    height:8px;
+    background:linear-gradient(90deg,var(--gold-light),var(--gold-dark));
+    top:27px;
+    left:3px;
+    border-radius:10px;
+}
+
+.cover-small{
+    font-size:11px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+}
+
+.cover-title{
+    font-family:var(--heading-font);
+    font-size:clamp(45px,15vw,90px);
+    font-weight:400;
+    margin:10px 0;
+}
+
+.cover-subtitle{
+    font-family:var(--heading-font);
+    font-size:22px;
+    font-style:italic;
+    color:var(--muted);
+}
+
+.open-btn{
+    margin-top:40px;
+    padding:15px 32px;
+    border:1px solid var(--gold);
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(12px);
+    color:var(--gold-dark);
+    border-radius:40px;
+    letter-spacing:3px;
+    font-size:11px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.open-btn:hover{
+    background:var(--gold);
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+.particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:10;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:var(--gold-light);
+    opacity:.45;
+    animation:floatParticle linear infinite;
+}
+
+@keyframes floatParticle{
+    from{
+        transform:translateY(110vh) scale(.5);
+        opacity:0;
+    }
+    20%{opacity:.6;}
+    80%{opacity:.5;}
+    to{
+        transform:translateY(-10vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+section{
+    position:relative;
+    padding:90px 22px;
+    overflow:hidden;
+}
+
+.container{
+    width:min(100%,900px);
+    margin:auto;
+}
+
+.center{
+    text-align:center;
+}
+
+.eyebrow{
+    font-size:10px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    margin-bottom:15px;
+}
+
+.section-title{
+    font-family:var(--heading-font);
+    font-size:clamp(38px,10vw,65px);
+    font-weight:400;
+    line-height:1;
+    margin-bottom:20px;
+}
+
+.gold-line{
+    width:60px;
+    height:1px;
+    background:var(--gold);
+    margin:25px auto;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+        linear-gradient(rgba(250,247,241,.78),rgba(250,247,241,.95)),
+        url("images/baby.jpg") center/cover;
+    text-align:center;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero h1{
+    font-family:var(--heading-font);
+    font-size:clamp(65px,20vw,145px);
+    font-weight:400;
+    line-height:.8;
+    color:var(--text);
+}
+
+.hero h2{
+    font-family:var(--heading-font);
+    font-size:25px;
+    font-weight:400;
+    margin-top:35px;
+    color:var(--muted);
+}
+
+.hero p{
+    margin:30px auto;
+    line-height:1.9;
+    font-size:13px;
+    max-width:600px;
+}
+
+.scroll-down{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:10px;
+    letter-spacing:3px;
+    color:var(--gold-dark);
+}
+
+.scroll-down span{
+    display:block;
+    width:1px;
+    height:45px;
+    background:var(--gold);
+    margin:10px auto 0;
+    animation:scrollLine 2s infinite;
+}
+
+@keyframes scrollLine{
+    0%{transform:scaleY(0);transform-origin:top;}
+    50%{transform:scaleY(1);transform-origin:top;}
+    51%{transform-origin:bottom;}
+    100%{transform:scaleY(0);transform-origin:bottom;}
+}
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+.message{
+    background:var(--white);
+}
+
+.message-text{
+    font-family:var(--heading-font);
+    font-size:clamp(25px,6vw,39px);
+    line-height:1.5;
+    font-weight:400;
+}
+
+/* =====================================================
+   SCRATCH CARD
+===================================================== */
+.scratch-section{
+    background:
+        radial-gradient(circle at top,rgba(230,205,145,.2),transparent 45%),
+        var(--cream);
+}
+
+.scratch-wrapper{
+    width:min(100%,430px);
+    height:500px;
+    margin:40px auto;
+    position:relative;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(100,80,50,.15);
+}
+
+#scratchCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:3;
+    cursor:crosshair;
+}
+
+.reveal-card{
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(rgba(255,255,255,.9),rgba(250,247,241,.96)),
+        url("images/paper.jpg") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px;
+}
+
+.reveal-inner{
+    width:100%;
+}
+
+.reveal-icon{
+    font-size:38px;
+    color:var(--gold);
+    margin-bottom:20px;
+}
+
+.detail{
+    margin:18px 0;
+}
+
+.detail small{
+    display:block;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    color:var(--gold-dark);
+}
+
+.detail strong{
+    display:block;
+    font-family:var(--heading-font);
+    font-size:27px;
+    font-weight:500;
+    margin-top:5px;
+}
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+.countdown-section{
+    background:var(--text);
+    color:white;
+}
+
+.countdown-section .eyebrow{
+    color:var(--gold-light);
+}
+
+.countdown-section .section-title{
+    color:white;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    max-width:500px;
+    margin:40px auto;
+}
+
+.time-box{
+    padding:25px 10px;
+    border:1px solid rgba(230,205,145,.3);
+    background:rgba(255,255,255,.04);
+    backdrop-filter:blur(10px);
+    border-radius:15px;
+}
+
+.time-number{
+    font-family:var(--heading-font);
+    font-size:48px;
+    color:var(--gold-light);
+}
+
+.time-label{
+    font-size:8px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-top:5px;
+}
+
+/* =====================================================
+   PHOTO SHOWCASE
+===================================================== */
+.photo-section{
+    padding:0;
+    height:90vh;
+    min-height:600px;
+}
+
+.photo-section img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 45%,rgba(0,0,0,.6));
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    text-align:center;
+    padding:45px 25px;
+    color:white;
+}
+
+.photo-overlay h2{
+    font-family:var(--heading-font);
+    font-size:50px;
+    font-weight:400;
+}
+
+/* =====================================================
+   CEREMONY
+===================================================== */
+.ceremony{
+    background:var(--ivory);
+}
+
+.ceremony-card{
+    margin-top:40px;
+    padding:45px 25px;
+    background:rgba(255,255,255,.6);
+    border:1px solid rgba(200,164,93,.3);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    box-shadow:0 20px 60px rgba(100,80,50,.08);
+}
+
+.ceremony-item{
+    padding:20px 0;
+    border-bottom:1px solid rgba(200,164,93,.2);
+}
+
+.ceremony-item:last-child{
+    border-bottom:none;
+}
+
+.ceremony-item small{
+    font-size:9px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+}
+
+.ceremony-item p{
+    font-family:var(--heading-font);
+    font-size:26px;
+    margin-top:7px;
+}
+
+/* =====================================================
+   LOCATION
+===================================================== */
+.location{
+    background:var(--cream);
+}
+
+.location-card{
+    margin-top:40px;
+    padding:35px 25px;
+    background:white;
+    border-radius:25px;
+    text-align:center;
+}
+
+.map-icon{
+    font-size:40px;
+    color:var(--gold);
+}
+
+.map-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:15px 25px;
+    border-radius:30px;
+    background:var(--gold);
+    color:white;
+    text-decoration:none;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:.3s;
+}
+
+.map-btn:hover{
+    background:var(--gold-dark);
+    transform:translateY(-3px);
+}
+
+/* =====================================================
+   FAMILY / GALLERY
+===================================================== */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:40px;
+}
+
+.gallery-item{
+    height:230px;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+.gallery-item.large{
+    grid-column:span 2;
+    height:350px;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 1s ease;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.08);
+}
+
+/* =====================================================
+   GODPARENTS
+===================================================== */
+.family-card{
+    margin-top:35px;
+    padding:35px;
+    border:1px solid rgba(200,164,93,.25);
+    border-radius:20px;
+    background:white;
+    text-align:center;
+}
+
+.family-card h3{
+    font-family:var(--heading-font);
+    font-size:30px;
+    font-weight:400;
+}
+
+/* =====================================================
+   MUSIC
+===================================================== */
+.music-control{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    color:var(--gold-dark);
+    z-index:8000;
+    cursor:pointer;
+    box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{
+    padding:90px 25px 110px;
+    text-align:center;
+    background:var(--text);
+    color:white;
+}
+
+.footer-cross{
+    color:var(--gold-light);
+    font-size:35px;
+    margin-bottom:25px;
+}
+
+footer h2{
+    font-family:var(--heading-font);
+    font-size:40px;
+    font-weight:400;
+}
+
+footer p{
+    margin-top:20px;
+    font-family:var(--heading-font);
+    font-size:23px;
+    color:#ddd0bd;
+}
+
+/* =====================================================
+   REVEAL ANIMATION
+===================================================== */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =====================================================
+   PETALS
+===================================================== */
+.petal{
+    position:fixed;
+    top:-20px;
+    z-index:7000;
+    pointer-events:none;
+    animation:petalFall linear forwards;
+}
+
+@keyframes petalFall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* =====================================================
+   DOVE
+===================================================== */
+.dove{
+    position:fixed;
+    z-index:7001;
+    font-size:50px;
+    pointer-events:none;
+    animation:doveFly 4s ease forwards;
+}
+
+@keyframes doveFly{
+    0%{
+        left:-100px;
+        top:60%;
+        opacity:0;
+        transform:scale(.5);
+    }
+    20%{opacity:1;}
+    100%{
+        left:110%;
+        top:20%;
+        opacity:0;
+        transform:scale(1.2) rotate(-10deg);
+    }
+}
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+@media(min-width:768px){
+
+    section{
+        padding:130px 30px;
+    }
+
+    .countdown{
+        grid-template-columns:repeat(4,1fr);
+        max-width:800px;
+    }
+
+    .gallery{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .gallery-item.large{
+        grid-column:span 2;
+    }
+
+    .photo-section{
+        height:100vh;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOADING SCREEN
+===================================================== -->
+<div id="loader">
+    <div class="loader-cross">✝</div>
+    <div class="loader-text">A BLESSED BEGINNING</div>
+</div>
+
+<!-- =====================================================
+     OPENING COVER
+===================================================== -->
+<div class="cover" id="cover">
+
+    <div class="cover-content">
+
+        <div class="cover-cross"></div>
+
+        <div class="cover-small">
+            A Sacred Celebration
+        </div>
+
+        <div class="cover-title">
+            Haziel
+        </div>
+
+        <div class="cover-subtitle">
+            Holy Baptism
+        </div>
+
+        <button class="open-btn" id="openInvitation">
+            TAP TO OPEN
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     PARTICLES
+===================================================== -->
+<div class="particles" id="particles"></div>
+
+<!-- =====================================================
+     BACKGROUND MUSIC
+     
+     Replace:
+     music/baptism.mp3
+     
+     with your preferred audio file.
+===================================================== -->
+
+<audio id="bgMusic" loop preload="none">
+    <source src="music/baptism.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicBtn" aria-label="Music">
+    ♫
+</button>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+<section class="hero">
+
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">
+            With the Grace of God
+        </div>
+
+        <h1>
+            Haziel<br>Abraham
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <h2>
+            We joyfully invite you to celebrate<br>
+            the Holy Baptism of
+        </h2>
+
+        <p>
+            With grateful hearts and God's abundant blessings,
+            we warmly invite you to join us as our precious child
+            receives the Sacrament of Holy Baptism.
+            Your presence, prayers, and blessings will make
+            this sacred occasion even more meaningful to our family.
+        </p>
+
+    </div>
+
+    <div class="scroll-down">
+        SCROLL
+        <span></span>
+    </div>
+
+</section>
+
+<!-- =====================================================
+     EMOTIONAL MESSAGE
+===================================================== -->
+<section class="message">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            A Blessed Beginning
+        </div>
+
+        <div class="gold-line"></div>
+
+        <p class="message-text">
+            "A little child, a precious gift,
+            a lifetime surrounded by God's love."
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     SCRATCH REVEAL
+===================================================== -->
+<section class="scratch-section">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            A Little Surprise
+        </div>
+
+        <h2 class="section-title">
+            Reveal the<br>Celebration
+        </h2>
+
+        <p>
+            Gently scratch the card below to discover
+            the details of this blessed day.
+        </p>
+
+        <div class="scratch-wrapper">
+
+            <div class="reveal-card">
+
+                <div class="reveal-inner">
+
+                    <div class="reveal-icon">✝</div>
+
+                    <div class="detail">
+                        <small>Baptism Date</small>
+                        <strong>02 September 2026</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Time</small>
+                        <strong>11:00 AM</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Church</small>
+                        <strong>St. Michael's Church</strong>
+                    </div>
+
+                    <div class="detail">
+                        <small>Reception</small>
+                        <strong>St. Michael's Parish Hall Thathampally</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <canvas id="scratchCanvas"></canvas>
+
+        </div>
+
+        <small>
+            Scratch gently with your finger
+        </small>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     COUNTDOWN
+===================================================== -->
+<section class="countdown-section">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            Until We Celebrate
+        </div>
+
+        <h2 class="section-title">
+            The Blessed Day
+        </h2>
+
+        <div class="gold-line"></div>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <div class="time-number" id="days">00</div>
+                <div class="time-label">Days</div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="hours">00</div>
+                <div class="time-label">Hours</div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="minutes">00</div>
+                <div class="time-label">Minutes</div>
+            </div>
+
+            <div class="time-box">
+                <div class="time-number" id="seconds">00</div>
+                <div class="time-label">Seconds</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FULL SCREEN BABY PHOTO
+===================================================== -->
+<section class="photo-section">
+
+    <img src="images/baby.jpg"
+         alt="Haziel Abraham"
+         loading="lazy">
+
+    <div class="photo-overlay">
+
+        <div>
+            <div class="eyebrow" style="color:#fff;">
+                Our Little Blessing
+            </div>
+
+            <h2>
+                Heaven's precious gift
+            </h2>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CEREMONY DETAILS
+===================================================== -->
+<section class="ceremony">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            Ceremony
+        </div>
+
+        <h2 class="section-title">
+            Join Us
+        </h2>
+
+        <div class="ceremony-card">
+
+            <div class="ceremony-item">
+                <small>Holy Baptism</small>
+                <p>Haziel Abraham</p>
+            </div>
+
+            <div class="ceremony-item">
+                <small>Date</small>
+                <p>02 September 2026</p>
+            </div>
+
+            <div class="ceremony-item">
+                <small>Time</small>
+                <p>11:00 AM</p>
+            </div>
+
+            <div class="ceremony-item">
+                <small>Church</small>
+                <p>St. Michael's Church</p>
+            </div>
+
+            <div class="ceremony-item">
+                <small>Reception</small>
+                <p>St. Michael's Parish Hall Thathampally</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     LOCATION
+===================================================== -->
+<section class="location">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            Find Us
+        </div>
+
+        <h2 class="section-title">
+            Location
+        </h2>
+
+        <div class="location-card">
+
+            <div class="map-icon">⌖</div>
+
+            <h3 style="font-family:var(--heading-font);
+                       font-size:32px;
+                       font-weight:400;
+                       margin-top:15px;">
+                St. Michael's Church
+            </h3>
+
+            <p style="margin-top:10px;">
+                Join us as we celebrate this sacred milestone.
+            </p>
+
+            <a
+              class="map-btn"
+              href="https://maps.app.goo.gl/G3MW1MdYbb51FrpK6"
+              target="_blank"
+              rel="noopener">
+                Open Church in Google Maps
+            </a>
+
+            <br>
+
+            <a
+              class="map-btn"
+              href="https://maps.app.goo.gl/fZZa3Y22fLU7pDyr9"
+              target="_blank"
+              rel="noopener"
+              style="background:transparent;
+                     color:var(--gold-dark);
+                     border:1px solid var(--gold);">
+                Open Reception Location
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FAMILY
+===================================================== -->
+<section>
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            With Love
+        </div>
+
+        <h2 class="section-title">
+            Our Family
+        </h2>
+
+        <div class="gallery">
+
+            <div class="gallery-item large">
+                <img src="images/family.jpg"
+                     alt="Family portrait"
+                     loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/baby-2.jpg"
+                     alt="Baby"
+                     loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/parents.jpg"
+                     alt="Parents"
+                     loading="lazy">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     GODPARENTS
+===================================================== -->
+<section class="message">
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            Special Blessings
+        </div>
+
+        <h2 class="section-title">
+            Godparents
+        </h2>
+
+        <div class="family-card">
+
+            <!-- EDIT GODPARENTS HERE -->
+
+            <h3>
+                Coming Soon
+            </h3>
+
+            <p style="margin-top:15px;">
+                Our chosen godparents will lovingly walk
+                beside Haziel on his journey of faith.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+<section>
+
+    <div class="container center reveal">
+
+        <div class="eyebrow">
+            Precious Memories
+        </div>
+
+        <h2 class="section-title">
+            Little Moments
+        </h2>
+
+        <div class="gallery">
+
+            <div class="gallery-item">
+                <img src="images/gallery1.jpg"
+                     alt="Baby memory"
+                     loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery2.jpg"
+                     alt="Baby memory"
+                     loading="lazy">
+            </div>
+
+            <div class="gallery-item large">
+                <img src="images/gallery3.jpg"
+                     alt="Family memory"
+                     loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery4.jpg"
+                     alt="Baby memory"
+                     loading="lazy">
+            </div>
+
+            <div class="gallery-item">
+                <img src="images/gallery5.jpg"
+                     alt="Family memory"
+                     loading="lazy">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     FINAL MESSAGE
+===================================================== -->
+<footer>
+
+    <div class="footer-cross">
+        ✝
+    </div>
+
+    <div class="eyebrow" style="color:var(--gold-light);">
+        With Love & Gratitude
+    </div>
+
+    <h2>
+        Thank you for celebrating<br>
+        this blessed day with us.
+    </h2>
+
+    <p>
+        May God bless you always.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <small style="letter-spacing:3px;">
+        HAZIEL ABRAHAM • HOLY BAPTISM • 2026
+    </small>
+
+</footer>
+
+<script>
+
+/* =====================================================
+   LOADER
+===================================================== */
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+        document.getElementById("loader")
+            .classList.add("hide");
+    }, 1000);
+
+});
+
+
+/* =====================================================
+   OPEN INVITATION
+===================================================== */
+
+const cover = document.getElementById("cover");
+const openButton = document.getElementById("openInvitation");
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicBtn");
+
+openButton.addEventListener("click", () => {
+
+    cover.classList.add("open");
+
+    music.play()
+        .then(() => {
+            musicButton.textContent = "♫";
+        })
+        .catch(() => {
+            console.log("Autoplay prevented by browser.");
+        });
+
+});
+
+
+/* =====================================================
+   MUSIC CONTROL
+===================================================== */
+
+let musicPlaying = false;
+
+musicButton.addEventListener("click", () => {
+
+    if(music.paused){
+
+        music.play();
+        musicButton.textContent = "♫";
+        musicPlaying = true;
+
+    }else{
+
+        music.pause();
+        musicButton.textContent = "🔇";
+        musicPlaying = false;
+
+    }
+
+});
+
+
+/* =====================================================
+   FLOATING PARTICLES
+===================================================== */
+
+const particleContainer =
+    document.getElementById("particles");
+
+for(let i=0;i<35;i++){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className="particle";
+
+    particle.style.left =
+        Math.random()*100+"%";
+
+    particle.style.animationDuration =
+        (7+Math.random()*12)+"s";
+
+    particle.style.animationDelay =
+        Math.random()*10+"s";
+
+    particle.style.width =
+        (2+Math.random()*4)+"px";
+
+    particle.style.height =
+        particle.style.width;
+
+    particleContainer.appendChild(particle);
+
+}
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+const observer =
+    new IntersectionObserver((entries)=>{
+
+        entries.forEach(entry=>{
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("visible");
+
+            }
+
+        });
+
+    },{
+        threshold:.15
+    });
+
+document.querySelectorAll(".reveal")
+    .forEach(el=>observer.observe(el));
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+/*
+   EDIT CEREMONY DATE/TIME HERE
+
+   IMPORTANT:
+   This uses the visitor's local timezone.
+*/
+
+const baptismDate =
+    new Date("September 2, 2026 11:00:00").getTime();
+
+function updateCountdown(){
+
+    const now =
+        new Date().getTime();
+
+    const distance =
+        baptismDate-now;
+
+    if(distance<=0){
+
+        document.getElementById("days").textContent="00";
+        document.getElementById("hours").textContent="00";
+        document.getElementById("minutes").textContent="00";
+        document.getElementById("seconds").textContent="00";
+
+        return;
+    }
+
+    const days =
+        Math.floor(distance/(1000*60*60*24));
+
+    const hours =
+        Math.floor(
+            (distance%(1000*60*60*24))/
+            (1000*60*60)
+        );
+
+    const minutes =
+        Math.floor(
+            (distance%(1000*60*60))/
+            (1000*60)
+        );
+
+    const seconds =
+        Math.floor(
+            (distance%(1000*60))/
+            1000
+        );
+
+    document.getElementById("days")
+        .textContent=String(days).padStart(2,"0");
+
+    document.getElementById("hours")
+        .textContent=String(hours).padStart(2,"0");
+
+    document.getElementById("minutes")
+        .textContent=String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds")
+        .textContent=String(seconds).padStart(2,"0");
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+
+/* =====================================================
+   SCRATCH CARD
+===================================================== */
+
+const canvas =
+    document.getElementById("scratchCanvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+function resizeCanvas(){
+
+    const rect =
+        canvas.parentElement.getBoundingClientRect();
+
+    const dpr =
+        window.devicePixelRatio || 1;
+
+    canvas.width =
+        rect.width*dpr;
+
+    canvas.height =
+        rect.height*dpr;
+
+    canvas.style.width =
+        rect.width+"px";
+
+    canvas.style.height =
+        rect.height+"px";
+
+    ctx.scale(dpr,dpr);
+
+    drawScratchSurface(rect.width,rect.height);
+
+}
+
+function drawScratchSurface(width,height){
+
+    const gradient =
+        ctx.createLinearGradient(0,0,width,height);
+
+    gradient.addColorStop(0,"#d8bd78");
+    gradient.addColorStop(.5,"#f1dfaa");
+    gradient.addColorStop(1,"#b8944c");
+
+    ctx.fillStyle=gradient;
+
+    ctx.fillRect(0,0,width,height);
+
+    ctx.fillStyle="rgba(255,255,255,.5)";
+    ctx.font="18px Montserrat";
+
+    ctx.textAlign="center";
+
+    ctx.fillText(
+        "✦  SCRATCH TO REVEAL  ✦",
+        width/2,
+        height/2
+    );
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+let scratching=false;
+let revealed=false;
+
+function scratch(e){
+
+    if(revealed) return;
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    let x,y;
+
+    if(e.touches){
+
+        x=e.touches[0].clientX-rect.left;
+        y=e.touches[0].clientY-rect.top;
+
+    }else{
+
+        x=e.clientX-rect.left;
+        y=e.clientY-rect.top;
+
+    }
+
+    ctx.globalCompositeOperation="destination-out";
+
+    ctx.beginPath();
+    ctx.arc(x,y,28,0,Math.PI*2);
+    ctx.fill();
+
+    checkScratch();
+
+}
+
+function checkScratch(){
+
+    const imageData =
+        ctx.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+    let transparent=0;
+
+    for(let i=3;i<imageData.data.length;i+=4){
+
+        if(imageData.data[i]===0){
+            transparent++;
+        }
+
+    }
+
+    const percentage =
+        transparent/
+        (imageData.data.length/4);
+
+    if(percentage>.48){
+
+        revealed=true;
+
+        canvas.style.display="none";
+
+        celebrationEffect();
+
+    }
+
+}
+
+canvas.addEventListener("mousedown",()=>{
+    scratching=true;
+});
+
+canvas.addEventListener("mouseup",()=>{
+    scratching=false;
+});
+
+canvas.addEventListener("mousemove",(e)=>{
+
+    if(scratching){
+        scratch(e);
+    }
+
+});
+
+canvas.addEventListener("touchstart",(e)=>{
+    scratching=true;
+    scratch(e);
+},{passive:true});
+
+canvas.addEventListener("touchmove",(e)=>{
+
+    if(scratching){
+        scratch(e);
+    }
+
+},{passive:true});
+
+canvas.addEventListener("touchend",()=>{
+    scratching=false;
+});
+
+
+/* =====================================================
+   CELEBRATION EFFECT
+===================================================== */
+
+function celebrationEffect(){
+
+    createPetals();
+    createDove();
+
+}
+
+function createPetals(){
+
+    for(let i=0;i<30;i++){
+
+        const petal =
+            document.createElement("div");
+
+        petal.className="petal";
+
+        petal.textContent="✿";
+
+        petal.style.left =
+            Math.random()*100+"vw";
+
+        petal.style.fontSize =
+            (10+Math.random()*15)+"px";
+
+        petal.style.animationDuration =
+            (3+Math.random()*4)+"s";
+
+        petal.style.animationDelay =
+            Math.random()*1.5+"s";
+
+        document.body.appendChild(petal);
+
+        setTimeout(()=>{
+            petal.remove();
+        },7000);
+
+    }
+
+}
+
+function createDove(){
+
+    const dove =
+        document.createElement("div");
+
+    dove.className="dove";
+
+    dove.textContent="🕊";
+
+    document.body.appendChild(dove);
+
+    setTimeout(()=>{
+        dove.remove();
+    },4500);
+
+}
+
+</script>
+
+</body>
+</html>
